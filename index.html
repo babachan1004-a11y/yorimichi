@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6ede1">
+<title>よりみち帳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>よりみち帳</h1>
+  <button id="sync" class="sync" type="button"></button>
+</header>
+<main>
+  <section id="pick" aria-label="えらぶ">
+    <p id="left" class="left"></p>
+    <div id="deck" class="deck"></div>
+    <div id="acts" class="acts">
+      <button id="no" class="act no" type="button"><span aria-hidden="true">←</span> 貯めない</button>
+      <button id="undo" class="act undo" type="button">戻す</button>
+      <button id="yes" class="act yes" type="button">貯める <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section id="list" aria-label="一覧" hidden>
+    <div class="seg" id="seg"></div>
+    <div class="chips" id="chips"></div>
+    <a id="sheetLink" class="sheetlink" target="_blank" rel="noopener" hidden>スプレッドシートを開く</a>
+    <ul id="items" class="items"></ul>
+  </section>
+</main>
+<nav>
+  <button data-view="pick" type="button">えらぶ</button>
+  <button data-view="list" type="button">貯めた <b id="count">0</b></button>
+</nav>
+<dialog id="dlg"></dialog>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script src="app.js"></script>
+</body>
+</html>
